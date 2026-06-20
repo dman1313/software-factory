@@ -1,0 +1,22 @@
+# Build logs
+logs/*.log
+
+# Node modules
+apps/*/node_modules/
+
+# Large binaries
+*.mp4
+*.zip
+*.tar.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temp files
+*.tmp
+*.bak
