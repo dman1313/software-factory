@@ -152,4 +152,17 @@ Research notes: $RESEARCH_FILE
 Full log: $LOG_FILE"
 
 echo "$SUMMARY" > "$LOG_DIR/summary-$DATE.md"
+
+# --- Git sync ---
+echo "" | tee -a "$LOG_FILE"
+echo "--- Phase 3: Git sync ---" | tee -a "$LOG_FILE"
+cd "$FACTORY_DIR"
+git add -A
+git diff --cached --quiet || {
+  git commit -m "🏭 Nightly build $DATE — 6 apps built"
+  git pull --rebase origin main 2>/dev/null || true
+  git push origin main 2>&1 | tee -a "$LOG_FILE"
+  echo "Pushed to GitHub." | tee -a "$LOG_FILE"
+}
+
 echo "$SUMMARY"
